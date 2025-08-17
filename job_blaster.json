@@ -1,0 +1,365 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "functionCode": "return [\n  { json: { \n      skillLevel: 'Overqualified',\n      lastJob: 'Senior ${[\"Sandwich Artist\", \"Keytar Player\", \"Blockchain Consultant\"][Math.floor(Math.random()*3)]}',\n      gapYears: Math.floor(Math.random() * 5),\n      motivation: Math.floor(Math.random() * 100)\n  } }\n];"
+      },
+      "name": "Self-Worth Assessor",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -1600,
+        300
+      ],
+      "id": "44353c59-7130-461c-9c50-fbaf0c90cad6"
+    },
+    {
+      "parameters": {
+        "person": "=",
+        "additionalFields": {}
+      },
+      "name": "Job Board Scraper",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        -1440,
+        300
+      ],
+      "id": "ad23a6a9-8fe9-45d8-bd7d-79764effc660",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": null,
+          "name": "dummyCreds"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{\n  json: {\n    ...$json,\n    requirements: [\n      \"5+ years experience for entry-level role\",\n      \"PhD in ${['Underwater Basket Weaving','Crypto Anthropology','Napkin Folding'][Math.floor(Math.random()*3)]}\",\n      \"Must have built ${Math.floor(Math.random()*10)} successful startups\"\n    ]\n  }\n}];"
+      },
+      "name": "Reality Distortion Field",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -1280,
+        300
+      ],
+      "id": "b8fddd03-2ecb-41ce-9aef-66c23ab55b2f"
+    },
+    {
+      "parameters": {
+        "functionCode": "const buzzwords = [\n  'synergy', 'disrupt', 'blockchain', 'agile',\n  'pivot', 'deep dive', 'growth hacking'\n];\n\nconst phrases = [\n  \"Despite my ${$node['Self-Worth Assessor'].json['gapYears']}-year career break\",\n  \"As a former ${$node['Self-Worth Assessor'].json['lastJob']}\",\n  \"With my extensive experience in nothing particularly relevant\"\n];\n\nlet letter = `Dear ${$json.company || 'Hiring Team'},\\n\\n`;\nletter += phrases[Math.floor(Math.random()*phrases.length)] + \", \";\nletter += `I possess exactly ${Math.floor(Math.random()*100)}% of your requirements. `;\nletter += `My background in ${buzzwords[Math.floor(Math.random()*buzzwords.length)]} `;\nletter += `and ${buzzwords[Math.floor(Math.random()*buzzwords.length)]} `;\nletter += `makes me uniquely unqualified for this role.\\n\\n`;\nletter += \"I've attached my resume containing ${$json.requirements.length} lies.\\n\\n\";\nletter += \"Awaiting your inevitable rejection,\\n[Your Name]\";\n\nreturn {\n  json: {\n    ...$json,\n    coverLetter: letter,\n    truthiness: Math.floor(Math.random() * 100)\n  }\n};"
+      },
+      "name": "Cover Letter Generator",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -1780,
+        540
+      ],
+      "id": "52d2f0f1-16aa-48c7-aee5-84758daaa399"
+    },
+    {
+      "parameters": {
+        "functionCode": "const responses = [\n  `📤 Application #${Math.floor(Math.random()*1000)} fired into void`,\n  `🏢 Target: ${$json.title} at ${$json.company}`,\n  `🤥 Truthiness factor: ${$json.truthiness}%`,\n  `⏳ Estimated rejection ETA: ${Math.floor(Math.random()*14)+7} days`\n];\n\nreturn {\n  json: {\n    ...$json,\n    statusReport: responses.join('\\n'),\n    applicationDate: new Date().toISOString()\n  }\n};"
+      },
+      "name": "Application Tracker",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -1440,
+        540
+      ],
+      "id": "dced86af-014c-4b68-90d9-47befdcc8136"
+    },
+    {
+      "parameters": {
+        "functionCode": "const statuses = ['REJECTED','GHOSTED','REJECTED','GHOSTED','REJECTED','UNDER REVIEW'];\nconst rejectionTemplates = [\n  \"While your extensive gap year was impressive...\",\n  \"We've decided to hire someone with actual experience\",\n  \"Your qualifications were too niche (and possibly made up)\",\n  \"We don't currently need a ${$node['Self-Worth Assessor'].json['lastJob']}\"\n];\n\nconst status = statuses[Math.floor(Math.random()*statuses.length)];\n\nreturn {\n  json: {\n    ...$json,\n    applicationStatus: status,\n    rejectionReason: status === 'REJECTED' \n      ? rejectionTemplates[Math.floor(Math.random()*rejectionTemplates.length)] \n      : \"No response detected\",\n    daysSinceApplication: Math.floor(Math.random() * 30)\n  }\n};"
+      },
+      "name": "Outcome Simulator",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -1280,
+        540
+      ],
+      "id": "4325e984-86ce-4a53-9852-7cf3c6b74139"
+    },
+    {
+      "parameters": {
+        "company": "=",
+        "lastname": "=",
+        "additionalFields": {}
+      },
+      "name": "Unemployment CRM",
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [
+        -1100,
+        540
+      ],
+      "id": "b5c51025-a3b7-45d0-96b6-fc0ff32b0720",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": null,
+          "name": "dummyCreds"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "const replies = [\n  \"Thanks for letting me down gently\",\n  \"Can I get feedback? (I won't read it)\",\n  \"I'll add this to my collection of L's\",\n  \"Was I at least the worst candidate?\",\n  \"Can I interest you in a ${$node['Self-Worth Assessor'].json['lastJob']} instead?\"\n];\n\nreturn {\n  json: {\n    ...$json,\n    autoReply: replies[Math.floor(Math.random() * replies.length)]\n  }\n};"
+      },
+      "name": "Rejection Response AI",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -840,
+        720
+      ],
+      "id": "9aa8e580-93d8-4164-bb71-d84dc7a94882"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json['applicationStatus']}}",
+              "value2": "REJECTED"
+            }
+          ]
+        }
+      },
+      "name": "Rejection Filter",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -1100,
+        740
+      ],
+      "id": "9d2f80f4-a2e7-4ffe-881c-b466d66a386c"
+    },
+    {
+      "parameters": {
+        "person": "=",
+        "additionalFields": {}
+      },
+      "name": "Application Blaster",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        -1600,
+        540
+      ],
+      "id": "9172384a-9b6a-44e3-9b41-16cfaeb82dc2",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": null,
+          "name": "dummyCreds"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "=",
+        "toEmail": "=",
+        "subject": "Re: Your application",
+        "options": {}
+      },
+      "name": "Retaliation Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [
+        -660,
+        740
+      ],
+      "id": "3bcee4dd-d620-49d1-b5d8-d022090f4647",
+      "credentials": {
+        "smtp": {
+          "id": null,
+          "name": "dummyCreds"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "=",
+        "text": "=",
+        "additionalFields": {}
+      },
+      "name": "Application Turndown",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -660,
+        540
+      ],
+      "id": "eeeadab2-9e96-4901-853d-d03083dc800b",
+      "webhookId": "d895a3ac-c01c-499e-87f4-3023f226ba1a",
+      "credentials": {
+        "telegramApi": {
+          "id": null,
+          "name": "dummyCreds"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "const statuses = ['REJECTED','GHOSTED','REJECTED','GHOSTED','REJECTED','UNDER REVIEW'];\nconst rejectionTemplates = [\n  \"While your extensive gap year was impressive...\",\n  \"We've decided to hire someone with actual experience\",\n  \"Your qualifications were too niche (and possibly made up)\",\n  \"We don't currently need a ${$node['Self-Worth Assessor'].json['lastJob']}\"\n];\n\nconst status = statuses[Math.floor(Math.random()*statuses.length)];\n\nreturn {\n  json: {\n    ...$json,\n    applicationStatus: status,\n    rejectionReason: status === 'REJECTED' \n      ? rejectionTemplates[Math.floor(Math.random()*rejectionTemplates.length)] \n      : \"No response detected\",\n    daysSinceApplication: Math.floor(Math.random() * 30)\n  }\n};"
+      },
+      "name": "Successful Hire",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -880,
+        540
+      ],
+      "id": "98eb3abc-8ae9-487e-beb0-a8f91ea95d4b"
+    },
+    {
+      "parameters": {},
+      "name": "11AM Alarm",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -1780,
+        300
+      ],
+      "id": "4be3b54a-8425-412a-9db7-2c9fd5bf7af1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Self-Worth Assessor": {
+      "main": [
+        [
+          {
+            "node": "Job Board Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Board Scraper": {
+      "main": [
+        [
+          {
+            "node": "Reality Distortion Field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reality Distortion Field": {
+      "main": [
+        [
+          {
+            "node": "Cover Letter Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cover Letter Generator": {
+      "main": [
+        [
+          {
+            "node": "Application Blaster",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Application Tracker": {
+      "main": [
+        [
+          {
+            "node": "Outcome Simulator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outcome Simulator": {
+      "main": [
+        [
+          {
+            "node": "Unemployment CRM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Rejection Filter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Application Turndown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejection Filter": {
+      "main": [
+        [
+          {
+            "node": "Rejection Response AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejection Response AI": {
+      "main": [
+        [
+          {
+            "node": "Retaliation Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Application Blaster": {
+      "main": [
+        [
+          {
+            "node": "Application Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11AM Alarm": {
+      "main": [
+        [
+          {
+            "node": "Self-Worth Assessor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3d226c38fc294a0b06eb1d0c60c507e6da94f25f6006a8f75132b22418a604e6"
+  },
+  "tags": []
+}
